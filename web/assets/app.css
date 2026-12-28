@@ -100,3 +100,6 @@ code { font-family: var(--mono); font-size: .8em; overflow-wrap: anywhere; }
   .tablewrap { overflow: visible; }
   .wide { min-width: 0; font-size: 7pt; }
 }
+
+/* The long data-file path gives way; the brand and the hub link stay on one line. */
+.topbar .brand, .topbar a.home { white-space: nowrap; flex: none; }
