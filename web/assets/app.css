@@ -1,0 +1,102 @@
+/* Inverted-duty refund: the few pieces the shared kit does not carry. Built
+   from the kit's tokens so light and dark both work. No inline styles: the
+   page's policy forbids them. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 24px 0 8px; font-size: .98rem; }
+.panel h3.sub .hint, legend .hint { font-weight: 400; font-size: .8rem; color: var(--ink-3); }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; margin: 0 0 12px; }
+.empty { font-size: .9rem; color: var(--ink-3); }
+[hidden] { display: none !important; }
+
+.flash { font-size: .9rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; white-space: pre-line;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.lockline { font-size: .88rem; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line-2);
+  border-left: 3px solid var(--tool); background: var(--surface); color: var(--ink-2); margin: 0 0 16px; }
+
+.claimline { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: end; margin: 22px 0 0; }
+.claimline .field { margin: 0; }
+.btnrow.tight { margin-top: 0; }
+@media (max-width: 640px) { .claimline { grid-template-columns: 1fr; } }
+
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+@media (max-width: 760px) { .row3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .row3 { grid-template-columns: minmax(0, 1fr); } }
+input[type=date], input[type=month], input[type=file] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px;
+  border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+input[type=date]:focus, input[type=month]:focus, input[type=file]:focus { outline: 2px solid var(--tool); outline-offset: 1px; }
+.checkfield label, .confirms label { display: flex; gap: 9px; align-items: flex-start; font-size: .88rem; color: var(--ink-2); font-weight: 400; }
+.checkfield { align-self: end; padding-bottom: 12px; }
+.confirms { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 18px 0 0; }
+.confirms legend { font-size: .9rem; font-weight: 700; padding: 0 6px; }
+.confirms label { margin: 8px 0; }
+input[type=checkbox] { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--tool); }
+.lineform, .importform { border-top: 1px solid var(--line); margin-top: 18px; }
+.links li { margin: 6px 0; color: var(--ink-2); }
+code { font-family: var(--mono); font-size: .8em; overflow-wrap: anywhere; }
+
+/* tables */
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.breakdown td.mono { font-family: var(--mono); font-size: .8rem; }
+.breakdown td .why { display: block; font-size: .78rem; color: var(--ink-3); }
+.breakdown button { font: inherit; font-size: .78rem; cursor: pointer; padding: 4px 9px; border-radius: 7px; margin: 2px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.breakdown button:hover { color: var(--ink); border-color: var(--ink-3); }
+.breakdown tr.gone td { color: var(--ink-3); text-decoration: line-through; }
+.breakdown tr.gone td.acts, .breakdown tr.gone td.keep { text-decoration: none; }
+.wide { min-width: 1100px; }
+/* On a phone every row becomes a card with its labels, so no number is cut off the edge. */
+@media (max-width: 640px) {
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack.wide { min-width: 0; }
+  table.stack thead { display: none; }
+  table.stack tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px; padding: 4px 10px; }
+  table.stack td { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); text-align: right; overflow-wrap: anywhere; }
+  table.stack td:last-child { border-bottom: none; }
+  table.stack td::before { content: attr(data-label); text-align: left; font-weight: 600; color: var(--ink-3); font-size: .78rem; flex: 0 0 42%; }
+  table.stack td.num { text-align: right; }
+}
+
+/* issues */
+.issues { list-style: none; padding: 0; margin: 10px 0; }
+.issues li { font-size: .88rem; padding: 9px 12px; border-radius: 8px; margin: 6px 0; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.issues li.error { border-left: 3px solid var(--bad); }
+.issues li.warn { border-left: 3px solid var(--warn); }
+.issues li.note { border-left: 3px solid var(--line-2); }
+.issues li .where { display: block; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+.issues li .lvl { font-weight: 700; color: var(--ink); }
+
+.draft { border: 2px dashed var(--bad); border-radius: var(--radius); padding: 12px 16px; margin: 0 0 16px; background: var(--surface); }
+.draft .big { font-size: 1.3rem; font-weight: 800; letter-spacing: .08em; color: var(--bad); }
+.draft ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; color: var(--ink-2); }
+
+.workings { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 14px 0; }
+.working { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.working.chosen { border-color: var(--tool); border-width: 2px; }
+.working h3 { margin: 0 0 4px; font-size: .98rem; }
+.working .formula { font-size: .82rem; color: var(--ink-2); }
+.working ol { padding-left: 20px; font-size: .85rem; color: var(--ink-2); font-family: var(--mono); overflow-wrap: anywhere; }
+.working .max { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tag2 { display: inline-block; font-family: var(--mono); font-size: .7rem; padding: 2px 7px; border-radius: 5px;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.tag2.on { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 40%, var(--line)); }
+.unverified { font-family: var(--mono); font-size: .7rem; font-weight: 600; padding: 2px 7px; border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); color: var(--ink); background: var(--surface); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+.stats .c { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 10px 12px; }
+.stats .c .n { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stats .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.claimcard { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 14px 0; }
+.claimcard h3 { margin: 0 0 4px; font-size: 1rem; }
+.claimcard .status { font-weight: 700; color: var(--ink); }
+
+@media print {
+  .topbar, .hero, .claimline, .tabs, .flash, .lockline, .foot, .panel:not(#panel-pack), .btnrow, .noprint { display: none !important; }
+  #panel-pack { display: block !important; }
+  .tablewrap { overflow: visible; }
+  .wide { min-width: 0; font-size: 7pt; }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>GST Inverted-Duty Refund (Rule 89(5)) Calculator &amp; RFD-01 Pack · Open MSME</title>
+<meta name="description" content="A free local tool that works out an inverted-duty GST refund under CGST rule 89(5) for the dates of your claim, caps it at your credit ledger, and lays out Statement 1 and 1A for the RFD-01 pack. It also tracks each claim from filing to money received.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Inverted-Duty Refund <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Finance &amp; tax · India</p>
+    <h1>GST inverted-duty refund calculator and RFD-01 pack</h1>
+    <p class="lede">When your inputs carry more GST than what you sell, credit piles up as cash you cannot use. The refund formula in rule 89(5) changed on 1 November 2026, and the RFD-01 form changed on 1 December 2026. This tool works the formula for the dates of your claim, shows every credit it leaves out and why, and says plainly where the law is not settled.</p>
+    <div class="who">
+      <span class="pill">Textiles, footwear, fertiliser, EV, utensils and other inverted-duty trades</span>
+      <span class="pill reg">CGST Rule 89(5) · Rule 89(3) · Form RFD-01</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Both formulas, by date</h3><p>The rule 89(5) formula from 1 November 2026 (input services availed from that day count) and the one before it (inputs only, scaled deduction). For months before November 2026 filed after it, which applies is not settled: the tool shows both and asks you to choose.</p></div>
+      <div class="feat"><h3>What counts, line by line</h3><p>Each invoice shows whether it counts in Net ITC and why not: blocked under section 17(5), credit taken outside the period, input services availed before 1 November 2026, capital goods before 1 April 2027.</p></div>
+      <div class="feat"><h3>The amount you can actually claim</h3><p>The least of the formula, the ledger at the end of the period and the ledger on the filing day, then the debit split IGST first and CGST and SGST equally, with a warning for any head under Rs 1,000.</p></div>
+      <div class="feat"><h3>Statement 1 and 1A</h3><p>A working layout following the headings of the December 2026 RFD-01, as CSV and print. It is not the portal's upload format: check each column before filing.</p></div>
+      <div class="feat"><h3>Filed vs sanctioned</h3><p>An append-only record of each claim: filed, acknowledged, deficiency memo, provisional order, final order, money received. Corrections are new entries; the old one stays visible.</p></div>
+      <div class="feat"><h3>Stays a DRAFT until it should not</h3><p>The pack is stamped DRAFT, and cannot be recorded as filed, until the figures have no errors, the formula is chosen where unsettled, and you confirm what the figures cannot show.</p></div>
+    </div>
+
+    <h2>Worked example <span class="pill">made up</span></h2>
+    <p>A footwear maker sells at 5% and buys its material at 18%. The figures below are invented to show the arithmetic; they are not anyone's real return.</p>
+    <ul>
+      <li>Period November to December 2026, filed 25 January 2027.</li>
+      <li>Inverted-rated turnover: Rs 10,00,000 + Rs 8,00,000 less a Rs 50,000 credit note = <b>Rs 17,50,000</b>. Tax payable on it at 5%: <b>Rs 87,500</b>.</li>
+      <li>Adjusted total turnover (Statement 1 column 3): <b>Rs 20,00,000</b>.</li>
+      <li>Net ITC: inputs Rs 1,08,000 + Rs 36,000, and job-work input service Rs 18,000 whose credit was availed on 20 December 2026 = <b>Rs 1,62,000</b>. A car's Rs 1,800 credit is blocked under section 17(5) and left out.</li>
+      <li>Formula from 1 November 2026: 17,50,000 x 1,62,000 / 20,00,000 = 1,41,750; less 87,500 = <b>Rs 54,250</b>.</li>
+      <li>Ledger: Rs 1,00,000 at the end of December, Rs 57,000 on the filing day. The least of the three is Rs 54,250.</li>
+      <li>Debit (rule 89(3)): IGST Rs 30,000 (all of it), leaving Rs 24,250 split Rs 12,125 each; SGST holds only Rs 12,000, so CGST takes the Rs 125 shortfall: <b>CGST Rs 12,250, SGST Rs 12,000</b>.</li>
+      <li>For comparison, the formula before November 2026 on the same months would give 1,26,000 - 87,500 x 1,44,000 / 1,62,000 = <b>Rs 48,222.22</b>.</li>
+    </ul>
+
+    <h2>How to run it</h2>
+    <ol class="steps">
+      <li>Install Go 1.25 or later.</li>
+      <li>Clone and build: <code>git clone https://github.com/sreenivas-sadhu-prabhakara/gst-inverted-duty-refund-rule-89 &amp;&amp; cd gst-inverted-duty-refund-rule-89 &amp;&amp; go build</code></li>
+      <li>Run <code>./gst-inverted-duty-refund-rule-89</code> and open <code>http://127.0.0.1:8080</code>. Use <code>-addr</code> and <code>-data</code> to change the address or the data file.</li>
+      <li>Everything stays in one JSON file on your machine, readable by your user account only. Nothing is sent anywhere.</li>
+    </ol>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not file anything, connect to the GST portal, or make a claim admissible. The figures are yours to check.</li>
+      <li>It does not settle which formula applies to months before November 2026 filed after: you choose, and the choice is printed.</li>
+      <li>It does not hold the list of goods notified as excluded from refund, or a rate schedule: you confirm the first, and type the rate notification for any non-standard rate.</li>
+      <li>It does not build Annexure 3, the declarations, or Statement 1B for supplies to merchant exporters at 0.1% (see the <a href="https://sreenivas-sadhu-prabhakara.github.io/merchant-export-0-1-gst-concessional/">merchant export tool</a>).</li>
+      <li>Cess is not handled. Interest on delayed refunds is not worked out.</li>
+    </ul>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/gstr2b-itc-reconciler/">GSTR-2B vs purchase ITC reconciler</a></li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/rule-37-180-day-itc/">Rule 37 180-day ITC-reversal guard</a></li>
+    </ul>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> · MIT licence</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>GST Inverted-Duty Refund (Rule 89(5)) · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Inverted-Duty Refund <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your claims are stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Finance &amp; tax · India</p>
+    <h1>GST inverted-duty refund calculator and RFD-01 pack</h1>
+    <p class="lede">When your inputs carry more GST than what you sell, credit piles up in the ledger. This works out the refund under rule 89(5) for the dates of your claim, caps it at what the ledger holds, splits the debit by tax head, lays out Statement 1 and 1A, and keeps a record of each claim until the money arrives.</p>
+    <div class="who">
+      <span class="pill">Textiles, footwear, fertiliser, EV, utensils and other inverted-duty trades</span>
+      <span class="pill reg">CGST Rule 89(5) · Rule 89(3) · Form RFD-01 (Dec 2026)</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="claimline">
+    <div class="field">
+      <label for="claim">Claim</label>
+      <select id="claim"><option value="">No claims yet</option></select>
+    </div>
+    <div class="btnrow tight">
+      <button class="btn primary" type="button" id="new-claim">New claim</button>
+      <button class="btn ghost" type="button" id="copy-claim">Copy to new draft</button>
+      <button class="btn ghost" type="button" id="delete-claim">Delete draft</button>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="claim" aria-pressed="true">Claim</button>
+    <button type="button" data-tab="inward" aria-pressed="false">Inward ITC</button>
+    <button type="button" data-tab="outward" aria-pressed="false">Outward supplies</button>
+    <button type="button" data-tab="result" aria-pressed="false">Refund working</button>
+    <button type="button" data-tab="pack" aria-pressed="false">RFD-01 pack</button>
+    <button type="button" data-tab="tracker" aria-pressed="false">Filed vs sanctioned</button>
+    <button type="button" data-tab="rules" aria-pressed="false">Rules &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+  <p class="lockline" id="lockline" hidden>This claim is recorded as filed. Its figures are kept exactly as filed; to file again after a deficiency memo, use <b>Copy to new draft</b>.</p>
+
+  <!-- claim header -->
+  <section class="card panel" id="panel-claim">
+    <h2>The claim</h2>
+    <p class="empty" data-empty>Start with <b>New claim</b>. Each claim is one RFD-01 application for one period.</p>
+    <form id="claim-form" data-needs-claim>
+      <div class="field"><label for="f-label">Name for this claim <span class="hint">your own label</span></label><input type="text" id="f-label" name="Label" placeholder="e.g. Nov-Dec footwear"></div>
+      <div class="row3">
+        <div class="field"><label for="f-from">First month</label><input type="month" id="f-from" name="PeriodFrom" placeholder="2026-11"></div>
+        <div class="field"><label for="f-to">Last month <span class="hint">same financial year</span></label><input type="month" id="f-to" name="PeriodTo" placeholder="2026-12"></div>
+        <div class="field"><label for="f-filed">Filing date <span class="hint">planned or actual</span></label><input type="date" id="f-filed" name="FilingDate"></div>
+      </div>
+      <div class="field" id="basis-field">
+        <label for="f-basis">Which rule 89(5) do you rely on? <span class="hint">asked only where it is not settled</span></label>
+        <select id="f-basis" name="Basis">
+          <option value="">Not chosen</option>
+          <option value="filing-date">By filing date: the formula from 1 Nov 2026</option>
+          <option value="period">By period: the formula in force in the months claimed</option>
+        </select>
+      </div>
+      <h3 class="sub">Adjusted total turnover <span class="hint">Statement 1 column 3, from GSTR-3B Table 3.1, excluding exempt supplies, in rupees</span></h3>
+      <div class="row3">
+        <div class="field"><label for="f-3a">3a Non zero-rated supply</label><input type="text" inputmode="decimal" id="f-3a" name="ATTNonZero" placeholder="0.00"></div>
+        <div class="field"><label for="f-3b">3b Zero-rated goods</label><input type="text" inputmode="decimal" id="f-3b" name="ATTZeroGoods" placeholder="0.00"></div>
+        <div class="field"><label for="f-3c">3c Zero-rated services</label><input type="text" inputmode="decimal" id="f-3c" name="ATTZeroServices" placeholder="0.00"></div>
+      </div>
+      <h3 class="sub">Electronic credit ledger <span class="hint">the refund cannot exceed either balance, in rupees</span></h3>
+      <div class="row3">
+        <div class="field"><label for="f-ei">End of period: IGST</label><input type="text" inputmode="decimal" id="f-ei" name="LedgerEnd.IGST" placeholder="0.00"></div>
+        <div class="field"><label for="f-ec">End of period: CGST</label><input type="text" inputmode="decimal" id="f-ec" name="LedgerEnd.CGST" placeholder="0.00"></div>
+        <div class="field"><label for="f-es">End of period: SGST/UTGST</label><input type="text" inputmode="decimal" id="f-es" name="LedgerEnd.SGST" placeholder="0.00"></div>
+        <div class="field"><label for="f-fi">Filing day: IGST</label><input type="text" inputmode="decimal" id="f-fi" name="LedgerAtFiling.IGST" placeholder="0.00"></div>
+        <div class="field"><label for="f-fc">Filing day: CGST</label><input type="text" inputmode="decimal" id="f-fc" name="LedgerAtFiling.CGST" placeholder="0.00"></div>
+        <div class="field"><label for="f-fs">Filing day: SGST/UTGST</label><input type="text" inputmode="decimal" id="f-fs" name="LedgerAtFiling.SGST" placeholder="0.00"></div>
+      </div>
+      <div class="field"><label for="f-due">GSTR-3B due date of the earliest month <span class="hint">the relevant date for the time limit</span></label><input type="date" id="f-due" name="ReturnDueDate"></div>
+      <fieldset class="confirms">
+        <legend>Facts the figures cannot show <span class="hint">the pack stays a DRAFT until each is ticked</span></legend>
+        <label><input type="checkbox" name="Confirm.notExcluded"> The outward supplies are not notified as excluded from inverted-duty refund, and are not nil-rated or fully exempt (section 54(3)).</label>
+        <label><input type="checkbox" name="Confirm.notSameGoods"> The credit did not build up from the same goods bought at one rate and sold at a lower rate after a rate change (Circular 135/05/2020 para 3.2, as substituted by Circular 173/05/2022).</label>
+        <label><input type="checkbox" name="Confirm.returnsFiled"> Every GSTR-1 and GSTR-3B due by the filing date is filed (Circular 125/44/2019 para 6).</label>
+      </fieldset>
+      <div class="btnrow"><button class="btn primary" type="submit">Save claim</button></div>
+    </form>
+  </section>
+
+  <!-- inward -->
+  <section class="card panel" id="panel-inward" hidden>
+    <h2>Inward supplies: the credit availed</h2>
+    <p class="hint">One line per invoice, debit note, credit note or bill of entry on which credit was taken in the period. A credit note is typed with positive figures; it is counted as a reduction. Rupees, with commas only as thousands separators.</p>
+    <p class="empty" data-empty>Pick or create a claim first.</p>
+    <div data-needs-claim>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Inward lines"><table class="breakdown stack" id="inward-table"></table></div>
+      <form id="inward-form" class="lineform">
+        <h3 class="sub" id="inward-form-title">Add an inward line</h3>
+        <div class="row3">
+          <div class="field"><label for="i-cat">Category</label><select id="i-cat" name="Category"><option value="inputs">Inputs (goods)</option><option value="input-services">Input services</option><option value="capital-goods">Capital goods</option></select></div>
+          <div class="field"><label for="i-type">Document</label><select id="i-type" name="DocType"><option value="invoice">Invoice</option><option value="debit-note">Debit note</option><option value="credit-note">Credit note</option><option value="bill-of-entry">Bill of entry (import)</option></select></div>
+          <div class="field"><label for="i-gstin">Supplier GSTIN <span class="hint">not for a bill of entry</span></label><input type="text" id="i-gstin" name="SupplierGSTIN" autocomplete="off" placeholder="15 characters"></div>
+          <div class="field"><label for="i-name">Supplier name</label><input type="text" id="i-name" name="SupplierName"></div>
+          <div class="field"><label for="i-no">Document number</label><input type="text" id="i-no" name="DocNo"></div>
+          <div class="field"><label for="i-date">Document date</label><input type="date" id="i-date" name="DocDate"></div>
+          <div class="field"><label for="i-port">Port code <span class="hint">bill of entry</span></label><input type="text" id="i-port" name="PortCode"></div>
+          <div class="field"><label for="i-hsn">HSN/SAC</label><input type="text" id="i-hsn" name="HSN"></div>
+          <div class="field"><label for="i-rate">Tax rate %</label><input type="text" inputmode="decimal" id="i-rate" name="Rate" placeholder="18"></div>
+          <div class="field"><label for="i-notif">Rate notification <span class="hint">needed for a non-standard rate</span></label><input type="text" id="i-notif" name="RateNotification"></div>
+          <div class="field"><label for="i-tv">Taxable value</label><input type="text" inputmode="decimal" id="i-tv" name="Taxable"></div>
+          <div class="field"><label for="i-ig">IGST</label><input type="text" inputmode="decimal" id="i-ig" name="IGST"></div>
+          <div class="field"><label for="i-cg">CGST</label><input type="text" inputmode="decimal" id="i-cg" name="CGST"></div>
+          <div class="field"><label for="i-sg">SGST/UTGST</label><input type="text" inputmode="decimal" id="i-sg" name="SGST"></div>
+          <div class="field"><label for="i-ap">Credit taken in return period</label><input type="month" id="i-ap" name="AvailedPeriod" placeholder="2026-11"></div>
+          <div class="field"><label for="i-on">Credit availed on <span class="hint">day that GSTR-3B was filed; needed for services and capital goods</span></label><input type="date" id="i-on" name="AvailedOn"></div>
+          <div class="field"><label for="i-2b">GSTR-2B period</label><input type="month" id="i-2b" name="GSTR2BPeriod" placeholder="2026-11"></div>
+          <div class="field checkfield"><label><input type="checkbox" name="Blocked"> Credit blocked under section 17(5)</label></div>
+        </div>
+        <details class="assumptions"><summary>Capital goods: credit reversed for months in the period</summary>
+          <div class="row3">
+            <div class="field"><label for="i-ri">IGST reversed</label><input type="text" inputmode="decimal" id="i-ri" name="RevIGST"></div>
+            <div class="field"><label for="i-rc">CGST reversed</label><input type="text" inputmode="decimal" id="i-rc" name="RevCGST"></div>
+            <div class="field"><label for="i-rs">SGST reversed</label><input type="text" inputmode="decimal" id="i-rs" name="RevSGST"></div>
+          </div>
+        </details>
+        <div class="btnrow"><button class="btn primary" type="submit">Save line</button><button class="btn ghost" type="reset">Clear</button></div>
+      </form>
+      <form class="importform" data-kind="inward">
+        <h3 class="sub">Import inward lines from CSV</h3>
+        <p class="hint">Columns: <code>category, supplier_gstin, supplier_name, doc_type, doc_no, doc_date, port_code, hsn, rate, rate_notification, taxable_value, igst, cgst, sgst, blocked_17_5, availed_period, availed_on, gstr2b_period, reversal_igst, reversal_cgst, reversal_sgst</code>. Every row must be good or nothing is imported.</p>
+        <div class="field"><label for="imp-in">CSV file</label><input type="file" id="imp-in" accept=".csv,text/csv"></div>
+        <div class="btnrow"><button class="btn ghost" type="submit">Import</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- outward -->
+  <section class="card panel" id="panel-outward" hidden>
+    <h2>Outward supplies: the inverted-rated supply</h2>
+    <p class="hint">Only supplies taxed below the rate on your inputs. Other sales go only into adjusted total turnover on the Claim tab. Tax is worked out from value and rate, half up to the paisa.</p>
+    <p class="empty" data-empty>Pick or create a claim first.</p>
+    <div data-needs-claim>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Outward lines"><table class="breakdown stack" id="outward-table"></table></div>
+      <form id="outward-form" class="lineform">
+        <h3 class="sub" id="outward-form-title">Add an outward line</h3>
+        <div class="row3">
+          <div class="field"><label for="o-type">Document</label><select id="o-type" name="DocType"><option value="invoice">Invoice</option><option value="debit-note">Debit note</option><option value="credit-note">Credit note</option></select></div>
+          <div class="field"><label for="o-no">Document number</label><input type="text" id="o-no" name="DocNo"></div>
+          <div class="field"><label for="o-date">Document date</label><input type="date" id="o-date" name="DocDate"></div>
+          <div class="field"><label for="o-hsn">HSN/SAC</label><input type="text" id="o-hsn" name="HSN"></div>
+          <div class="field"><label for="o-tv">Taxable value</label><input type="text" inputmode="decimal" id="o-tv" name="Taxable"></div>
+          <div class="field"><label for="o-rate">Tax rate %</label><input type="text" inputmode="decimal" id="o-rate" name="Rate" placeholder="5"></div>
+          <div class="field"><label for="o-notif">Rate notification <span class="hint">needed for a non-standard rate</span></label><input type="text" id="o-notif" name="RateNotification"></div>
+          <div class="field checkfield"><label><input type="checkbox" name="InterState"> Inter-State (IGST)</label></div>
+        </div>
+        <div class="btnrow"><button class="btn primary" type="submit">Save line</button><button class="btn ghost" type="reset">Clear</button></div>
+      </form>
+      <form class="importform" data-kind="outward">
+        <h3 class="sub">Import outward lines from CSV</h3>
+        <p class="hint">Columns: <code>doc_type, doc_no, doc_date, hsn, taxable_value, rate, rate_notification, inter_state</code>. Every row must be good or nothing is imported.</p>
+        <div class="field"><label for="imp-out">CSV file</label><input type="file" id="imp-out" accept=".csv,text/csv"></div>
+        <div class="btnrow"><button class="btn ghost" type="submit">Import</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- result -->
+  <section class="card panel" id="panel-result" hidden>
+    <h2>Refund working</h2>
+    <p class="empty" data-empty>Pick or create a claim first.</p>
+    <div data-needs-claim id="result"></div>
+  </section>
+
+  <!-- pack -->
+  <section class="card panel" id="panel-pack" hidden>
+    <h2>RFD-01 support pack</h2>
+    <p class="empty" data-empty>Pick or create a claim first.</p>
+    <div data-needs-claim id="pack"></div>
+  </section>
+
+  <!-- tracker -->
+  <section class="card panel" id="panel-tracker" hidden>
+    <h2>Claims filed vs sanctioned</h2>
+    <p class="hint">Entries are only ever added. A correction is a new entry that names the one it replaces; the old one stays, struck through. Totals are worked out from the entries each time.</p>
+    <div id="filing"></div>
+    <div id="tracker"></div>
+  </section>
+
+  <!-- rules -->
+  <section class="card panel" id="panel-rules" hidden>
+    <h2>Rules this tool applies</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Rules">
+      <table class="breakdown stack" id="rules-table">
+        <thead><tr><th>Rule</th><th>What the tool does</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Rule">Rule 89(5), from 1 Nov 2026</td><td data-label="What">(turnover of inverted-rated supply x Net ITC / adjusted total turnover) - tax payable on it. Net ITC = inputs + input services availed on or after 1 Nov 2026 + capital goods attributable to the period (from 1 Apr 2027).</td><td data-label="Source"><a href="https://taxguru.in/wp-content/uploads/2026/10/central-tax-notification-no-05-2026-gst-rules-amended-for-2026-27.pdf">Notification 05/2026-CT, para 19(vi)</a></td></tr>
+          <tr><td data-label="Rule">Rule 89(5), 5 Jul 2022 to 31 Oct 2026</td><td data-label="What">(turnover x Net ITC / adjusted total turnover) - tax payable x (Net ITC / ITC on inputs and input services). Net ITC = inputs only.</td><td data-label="Source"><a href="https://www.dhruvaadvisors.com/wp-content/uploads/2026/11/57th-GST-Council-Meeting.pdf">Dhruva Advisors note, Nov 2026</a></td></tr>
+          <tr><td data-label="Rule">Which formula, for months before Nov 2026 filed after</td><td data-label="What"><b>Not settled.</b> Both results shown; you choose. In 2022 the new formula was applied by filing date.</td><td data-label="Source"><a href="https://gstcouncil.gov.in/sites/default/files/2024-06/cir-181-13-2022-cgst.pdf">Circular 181/13/2022-GST</a></td></tr>
+          <tr><td data-label="Rule">Rule 89(4)(G), from 1 Apr 2027</td><td data-label="What">Capital goods: 1/60 x credit x months of the 60 from availment that fall in the period, less reversals. Only credit availed on or after 1 Apr 2027.</td><td data-label="Source"><a href="https://taxguru.in/wp-content/uploads/2026/10/central-tax-notification-no-05-2026-gst-rules-amended-for-2026-27.pdf">Notification 05/2026-CT, para 19(v)</a></td></tr>
+          <tr><td data-label="Rule">Rule 89(3)</td><td data-label="What">Debit IGST first, then CGST and SGST equally; a shortfall in one is taken from the other.</td><td data-label="Source"><a href="https://taxguru.in/wp-content/uploads/2026/10/central-tax-notification-no-05-2026-gst-rules-amended-for-2026-27.pdf">Notification 05/2026-CT, para 19(iv)</a></td></tr>
+          <tr><td data-label="Rule">Least of three</td><td data-label="What">Refund = least of the formula amount, the ledger at the end of the period, and the ledger on the filing day.</td><td data-label="Source"><a href="https://gstcouncil.gov.in/sites/default/files/2024-06/circular-cgst-125.pdf">Circular 125/44/2019-GST, para 37</a></td></tr>
+          <tr><td data-label="Rule">Section 54(14)</td><td data-label="What">No refund below Rs 1,000, applied to each tax head separately: warned per head.</td><td data-label="Source"><a href="https://gstcouncil.gov.in/sites/default/files/2024-06/circular-cgst-125.pdf">Circular 125/44/2019-GST, para 60</a></td></tr>
+          <tr><td data-label="Rule">One financial year</td><td data-label="What">A claim may club months but not across financial years; earlier periods cannot be filed after later ones.</td><td data-label="Source"><a href="https://gstcouncil.gov.in/sites/default/files/2024-06/circular-cgst-125.pdf">Circular 125/44/2019-GST, para 8</a></td></tr>
+          <tr><td data-label="Rule">Same goods, different times</td><td data-label="What">No refund where the inversion is the same goods taxed lower after a rate change; flagged by matching HSN headings.</td><td data-label="Source"><a href="https://gstcouncil.gov.in/sites/default/files/2024-06/cir-173-05-2022-cgst.pdf">Circular 173/05/2022-GST</a></td></tr>
+          <tr><td data-label="Rule">Rates from 22 Sep 2025</td><td data-label="What">Nil, 0.25%, 1.5%, 3%, 5%, 18%, 40% accepted as typed; 12%, 28% or any other rate needs its rate notification on the line.</td><td data-label="Source"><a href="https://www.simpletaxindia.net/2026/12/next-gen-gst-20-december-2026-process.html">Rate rationalisation summary</a></td></tr>
+          <tr><td data-label="Rule">Rules 90(2), 90(3A)</td><td data-label="What">Acknowledgement or deficiency memo within 10 days of filing (15 before 1 Nov 2026); with neither, deemed acknowledged.</td><td data-label="Source"><a href="https://taxguru.in/wp-content/uploads/2026/10/central-tax-notification-no-05-2026-gst-rules-amended-for-2026-27.pdf">Notification 05/2026-CT, para 20</a></td></tr>
+          <tr><td data-label="Rule">FORM GST RFD-01, from 1 Dec 2026</td><td data-label="What">Statement 1 and Statement 1A headings used for the working layout.</td><td data-label="Source"><a href="https://taxguru.in/wp-content/uploads/2026/10/central-tax-notification-no-05-2026-gst-rules-amended-for-2026-27.pdf">Notification 05/2026-CT, para 58</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub">Figures this tool could not source <span class="unverified">check current rules</span></h3>
+    <form id="settings-form">
+      <div class="row3">
+        <div class="field"><label for="s-years">Time limit to file, years from the relevant date (section 54(1))</label><input type="number" id="s-years" name="timeLimitYears" min="1" max="10"></div>
+        <div class="field"><label for="s-days">Days from filing for the final order (section 54(7))</label><input type="number" id="s-days" name="finalOrderDays" min="1" max="365"></div>
+      </div>
+      <div class="field checkfield"><label><input type="checkbox" name="confirmed"> I have checked both figures against the current Act. Until this is ticked every pack is a DRAFT.</label></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save settings</button></div>
+    </form>
+    <h3 class="sub">Related Open MSME tools</h3>
+    <ul class="links">
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/gstr2b-itc-reconciler/">GSTR-2B vs purchase ITC reconciler</a>, to settle which credit you may count before you claim.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/rule-37-180-day-itc/">Rule 37 180-day ITC-reversal guard</a>.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/merchant-export-0-1-gst-concessional/">Merchant export 0.1% GST</a>, for supplies under the concessional notification (Statement 1B), which this tool does not handle.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>. MIT licence. Works out figures; it does not file anything or make a claim admissible.</span>
+    <span>Nothing leaves this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
