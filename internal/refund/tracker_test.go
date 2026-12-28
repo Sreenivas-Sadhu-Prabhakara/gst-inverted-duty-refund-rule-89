@@ -139,3 +139,33 @@ func TestTrackerStatus(t *testing.T) {
 		t.Fatalf("filing October after November-December: %v", got)
 	}
 }
+
+// Review (MSME-672): a 90% provisional refund received, then a final order
+// sanctioning less. The final order sanctions the whole refund, so the excess
+// received must show; it used to read "sanctioned amount received".
+func TestTrackerProvisionalAboveFinal(t *testing.T) {
+	r, _ := filedRecord(t)
+	for _, e := range []Event{
+		{ClaimID: "c1", Kind: Provisional, EventDate: "2027-02-03", Amount: Heads{IGST: 48_825_00}},
+		{ClaimID: "c1", Kind: Paid, EventDate: "2027-02-10", Amount: Heads{IGST: 48_825_00}},
+		{ClaimID: "c1", Kind: Final, EventDate: "2027-03-15", Amount: Heads{IGST: 40_000_00}, Rejected: Heads{IGST: 14_250_00}},
+	} {
+		if _, err := r.Append(e, today); err != nil {
+			t.Fatal(err)
+		}
+	}
+	v, _ := r.ViewOf("c1", confirmed, today)
+	if v.Unpaid != 0 || !strings.Contains(v.Status, "8,825.00 more received") {
+		t.Fatalf("unpaid %s status %q", v.Unpaid, v.Status)
+	}
+	if len(v.Issues) == 0 || !strings.Contains(strings.Join(v.Issues, " "), "8,825.00 more than") {
+		t.Fatalf("the excess must be named: %v", v.Issues)
+	}
+	// Without a final order, the provisional amount is what is owed.
+	r2, _ := filedRecord(t)
+	r2.Append(Event{ClaimID: "c1", Kind: Provisional, EventDate: "2027-02-03", Amount: Heads{IGST: 48_825_00}}, today)
+	r2.Append(Event{ClaimID: "c1", Kind: Paid, EventDate: "2027-02-10", Amount: Heads{IGST: 40_000_00}}, today)
+	if v2, _ := r2.ViewOf("c1", confirmed, today); v2.Unpaid != 8_825_00 {
+		t.Fatalf("provisional not yet fully received: unpaid %s", v2.Unpaid)
+	}
+}

@@ -184,3 +184,33 @@ func TestFailedWriteChangesNothing(t *testing.T) {
 		t.Errorf("data file mode %v, want owner-only", info.Mode().Perm())
 	}
 }
+
+// Review (MSME-672): a file that parses but is not this tool's data (null, {}, another
+// tool's JSON) used to open as empty and be overwritten by the first save.
+func TestForeignOrBlankJSONRefused(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{"null.json": "null", "obj.json": "{}", "other.json": `{"version":1,"permits":[{"id":"P1"}]}`, "trail.json": `{"version":1}}`} {
+		p := filepath.Join(dir, name)
+		if err := os.WriteFile(p, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := OpenStore(p); err == nil {
+			t.Errorf("%s opened as if it were this tool's data", name)
+		}
+		if raw, _ := os.ReadFile(p); string(raw) != content {
+			t.Errorf("%s was changed", name)
+		}
+	}
+	// A file this tool wrote still opens.
+	p := filepath.Join(dir, "ours.json")
+	s, err := OpenStore(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(func(d *Data) error { d.NextClaim = 3; return nil }); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := OpenStore(p); err != nil {
+		t.Fatalf("this tool's own file refused: %v", err)
+	}
+}

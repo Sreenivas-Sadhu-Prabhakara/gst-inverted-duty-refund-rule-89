@@ -281,14 +281,17 @@ func (r *Record) ViewOf(claimID string, s Settings, today time.Time) (View, bool
 	if !v.HasFinal {
 		v.Undecided = v.Claimed.Total()
 	}
-	owed := v.Sanctioned.Total()
-	if v.Provisional.Total() > owed {
-		owed = v.Provisional.Total()
+	// A final order sanctions the whole refund (sanctioned + rejected = claimed),
+	// provisional amount included, so once there is one it alone is what is owed.
+	owed := v.Provisional.Total()
+	if v.HasFinal {
+		owed = v.Sanctioned.Total()
 	}
 	v.Unpaid = owed - v.Paid.Total()
+	var excess Paise
 	if v.Unpaid < 0 {
-		v.Issues = append(v.Issues, fmt.Sprintf("received (₹%s) is more than sanctioned (₹%s): check the payment figures", v.Paid.Total(), owed))
-		v.Unpaid = 0
+		excess, v.Unpaid = -v.Unpaid, 0
+		v.Issues = append(v.Issues, fmt.Sprintf("received (₹%s) is ₹%s more than sanctioned (₹%s): check the payment figures and the order", v.Paid.Total(), excess, owed))
 	}
 	if v.Provisional.Total() > v.Claimed.Total() {
 		v.Issues = append(v.Issues, "the provisional amount is more than the amount claimed")
@@ -301,6 +304,8 @@ func (r *Record) ViewOf(claimID string, s Settings, today time.Time) (View, bool
 	switch {
 	case withdrawn:
 		v.Status = "Withdrawn"
+	case v.HasFinal && excess > 0:
+		v.Status = fmt.Sprintf("Final order: ₹%s more received than it sanctions", excess)
 	case v.HasFinal && v.Unpaid == 0 && v.Sanctioned.Total() == 0:
 		v.Status = "Rejected in full"
 	case v.HasFinal && v.Unpaid == 0:

@@ -68,6 +68,7 @@ func Statement1CSV(c Claim, w *Working, draft bool) []byte {
 	var b bytes.Buffer
 	cw := csv.NewWriter(&b)
 	_ = cw.Write([]string{stamp(draft) + LayoutNote})
+	_ = cw.Write([]string{WorkedUnder(c, w)})
 	_ = cw.Write(Statement1Headings)
 	for _, r := range Statement1(c, w) {
 		cell := func(p Paise, show bool) string {
@@ -82,6 +83,19 @@ func Statement1CSV(c Claim, w *Working, draft bool) []byte {
 	}
 	cw.Flush()
 	return b.Bytes()
+}
+
+// WorkedUnder names the claim, its period and filing date, and the rule 89(5)
+// the figures were worked under, with the reading chosen where that is not settled.
+func WorkedUnder(c Claim, w *Working) string {
+	s := c.Label + ", " + c.PeriodFrom + " to " + c.PeriodTo + ", filing date " + c.FilingDate + ". Worked under: " + w.Title + "."
+	from, err1 := ParseMonth(c.PeriodFrom)
+	filed, err2 := ParseDate(c.FilingDate)
+	if r := map[FormulaBasis]string{BasisFilingDate: "by filing date, the formula from 1 November 2026", BasisPeriod: "by period, the formula in force during the months claimed"}[c.Basis]; r != "" &&
+		err1 == nil && err2 == nil && from < MonthOf(NewFormulaFrom) && !filed.Before(NewFormulaFrom) {
+		s += " Which rule 89(5) applies to this claim is not settled; reading chosen: " + r + "."
+	}
+	return s
 }
 
 func stamp(draft bool) string {

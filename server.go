@@ -107,6 +107,7 @@ type claimResponse struct {
 	InHeadings  []string               `json:"inHeadings"`
 	OutHeadings []string               `json:"outHeadings"`
 	S1Headings  []string               `json:"s1Headings"`
+	WorkedUnder string                 `json:"workedUnder"`
 }
 
 func (s *Server) claimView(d *Data, c refund.Claim) claimResponse {
@@ -117,6 +118,9 @@ func (s *Server) claimView(d *Data, c refund.Claim) claimResponse {
 		S1Headings: refund.Statement1Headings, LaterFiled: []string{}}
 	for _, o := range c.Outward {
 		out.OutwardTax = append(out.OutwardTax, o.Tax())
+	}
+	if w := res.Chosen(); w != nil {
+		out.WorkedUnder = refund.WorkedUnder(c, w)
 	}
 	if v, ok := d.Record.ViewOf(c.ID, d.Settings, s.today()); ok {
 		out.Locked, out.View = true, &v

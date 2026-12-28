@@ -343,6 +343,7 @@
   function renderPack(v) {
     var res = v.result, box = $("#pack"); box.textContent = "";
     var db = draftBox(res); if (db) box.appendChild(db);
+    if (v.workedUnder) box.appendChild(h("p", { cls: "note", text: v.workedUnder }));
     box.appendChild(h("p", { cls: "note", text: v.layoutNote + " Form: " + (res.form || "-") + "." }));
     var id = encodeURIComponent(v.claim.id);
     var row = h("div", { cls: "btnrow noprint" });
@@ -406,7 +407,7 @@
     if (v.locked) {
       var rej = headsFields("Rejected", "Rejected");
       rej.id = "rejected-fields";
-      f.appendChild(h("p", { cls: "hint", text: "Rejected amounts apply to a final order only." }));
+      f.appendChild(h("p", { cls: "hint", text: "For a final order, Amount is the whole refund it sanctions, including any provisional refund already ordered. Rejected amounts apply to a final order only." }));
       f.appendChild(rej);
     }
     f.appendChild(h("div", { cls: "field" }, h("label", { "for": "e-note", text: "Note (needed for a correction or cancellation)" }), h("input", { type: "text", id: "e-note", name: "Note" })));

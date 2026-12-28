@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -74,9 +75,15 @@ func OpenStore(path string) (*Store, error) {
 	if len(raw) == 0 {
 		return nil, fmt.Errorf("the data file %s is empty: put your backup copy in its place, or delete the file to start again", abs)
 	}
-	loaded := newData()
+	loaded := &Data{}
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is not valid JSON (cut off or damaged?): %w. Put your backup copy in its place; the tool will not open it as empty", abs, err)
+	}
+	// null, {} or another program's JSON parses too: opened as empty, the first save would overwrite it.
+	strict := json.NewDecoder(bytes.NewReader(raw))
+	strict.DisallowUnknownFields()
+	if err := strict.Decode(&Data{}); err != nil || loaded.Version == 0 {
+		return nil, fmt.Errorf("the data file %s does not look like this tool's data (no version, or fields it does not know). Check the -data path; the tool will not open it as empty or write over it", abs)
 	}
 	loaded.normalise()
 	s.data = loaded

@@ -83,3 +83,17 @@ func TestImport(t *testing.T) {
 		t.Error("12% after September 2025 without a notification must be refused on import too")
 	}
 }
+
+// Review (MSME-672): the pack must say which rule 89(5) it was worked under,
+// and for which claim and period; the docs say the choice is printed.
+func TestStatement1NamesFormulaAndPeriod(t *testing.T) {
+	c := footwear(t)
+	out := string(Statement1CSV(c, Compute(c, confirmed).Chosen(), false))
+	if !strings.Contains(out, "Rule 89(5) from 1 November 2026") || !strings.Contains(out, "2026-11 to 2026-12") || !strings.Contains(out, "2027-01-25") {
+		t.Fatalf("CSV does not name the formula, period and filing date:\n%s", out)
+	}
+	c.PeriodFrom, c.PeriodTo, c.FilingDate, c.Basis = "2026-09", "2026-09", "2026-12-10", BasisPeriod
+	if !strings.Contains(string(Statement1CSV(c, &Working{Title: "Rule 89(5) from 5 July 2022 to 31 October 2026"}, false)), "reading chosen: by period, the formula in force during the months claimed") {
+		t.Fatal("an unsettled claim's CSV must say which reading was chosen")
+	}
+}
